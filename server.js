@@ -9,7 +9,7 @@ const path = require("path");
 // constant is short for something
 
 const app = express();
-const PORT = 5500;
+const PORT = 3000;
 
 // dabaabsbee
 const jsonFile = path.join(__dirname, "games.json");
@@ -17,7 +17,9 @@ const jsonFile = path.join(__dirname, "games.json");
 const database = JSON.parse(fs.readFileSync(jsonFile, "utf8"));
 
 // Serve static files
-app.use("/static", express.static(path.join(__dirname, "static")));
+app.use("/public", express.static(path.join(__dirname, "public")));
+app.use("/public/css", express.static(path.join(__dirname, "css")));
+app.use("/public/baselogo.png", express.static(path.join(__dirname, "public")));
 
 // Display homepage
 app.get("/", (req, res) => {
