@@ -1,14 +1,120 @@
 // static/app.js
 // Front-end script: loads data from the Express API and renders it in index.html
-// let thing = [];
+// const TABLES = [
+//  {
+//    key: "table",
+//    endpoint: "/api/table",
+//    containerId: "thing-list",
+//    heading: "Things",
+//    empty "No things found.",
+//    fields: [
+//      {column: "category", label: "Category"},
+//    ]
+//  },
+//]
 
-let game = [];
-let developer = [];
-let console = [];
-let subseries = [];
-let character = [];
-let species = [];
+const TABLES = [
+  {
+    key: "games",
+    endpoint: "/api/games",
+    containerId: "game-list",
+    heading: "Games",
+    empty: "No games found.",
+    fields: [
+      { column: "gameId", label: "Game ID" },
+      { column: "gameName", label: "Game Name" },
+      { column: "gameRelease", label: "Release Year" },
+      { column: "gameDev", label: "Developer" },
+      { column: "gameConsole", label: "Console" },
+      { column: "canon", label: "Canon?" },
+      { column: "timePos", label: "Place in Timeline" },
+      { column: "gameRegion", label: "Regions Initially Released" },
+      { column: "spinoff", label: "Spinoff?" },
+      { column: "Subseries", label: "Subseries" },
+    ],
+  },
 
+  {
+    key: "developer",
+    endpoint: "/api/developer",
+    containerId: "developer-list",
+    heading: "Developers",
+    empty: "No developers found.",
+    fields: [
+      { column: "devId", label: "Developer ID" },
+      { column: "devName", label: "Developer Name" },
+      { column: "devFound", label: "Year Founded" },
+      { column: "devDeath", label: "Year Defunct" },
+      { column: "devNotable", label: "Notable Releases" },
+    ],
+  },
+
+  {
+    key: "console",
+    endpoint: "/api/console",
+    containerId: "console-list",
+    heading: "Consoles",
+    empty: "No consoles found.",
+    fields: [
+      { column: "conId", label: "Console ID" },
+      { column: "conName", label: "Console Name" },
+      { column: "conRelease", label: "Year Released" },
+      { column: "conDiscont", label: "Year Discontinued" },
+      { column: "conType", label: "Console Type" },
+      { column: "conDev", label: "Developer" },
+      { column: "conNotab", label: "Notable Games" },
+      { column: "conGen", label: "Generation" },
+    ],
+  },
+
+  {
+    key: "subseries",
+    endpoint: "/api/subseries",
+    containerId: "subseries-list",
+    heading: "Subseries",
+    empty: "No subseries found.",
+    fields: [
+      { column: "subId", label: "Subseries ID" },
+      { column: "subName", label: "Subseries Name" },
+      { column: "firstGame", label: "First Game" },
+      { column: "notabGame", label: "Notable Games" },
+    ],
+  },
+
+  {
+    key: "character",
+    endpoint: "/api/character",
+    containerId: "character-list",
+    heading: "Characters",
+    empty: "No characters found.",
+    fields: [
+      { column: "charId", label: "Character ID" },
+      { column: "charName", label: "Character Name" },
+      { column: "charPlay", label: "Games Playable" },
+      { column: "charDebut", label: "Character Debut" },
+      { column: "charSpec", label: "Species" },
+    ],
+  },
+
+  {
+    key: "species",
+    endpoint: "/api/species",
+    containerId: "species-list",
+    heading: "Species",
+    empty: "No species found.",
+    fields: [
+      { column: "speId", label: "Species ID" },
+      { column: "speName", label: "Species Name" },
+      { column: "spePlay", label: "Species Playable" },
+      { column: "speDebut", label: "Species Debut" },
+      { column: "family", label: "Species Family" },
+      { column: "speMember", label: "Notable Members" },
+    ],
+  },
+];
+
+// \
+const data = {};
 // ---------- Helpers ----------
 
 // Get (or create) a container element by id
@@ -31,30 +137,12 @@ function escapeHTML(value) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+
 // function createCard(record) {
 // Builds records. Represents each table.
+// Just have to object.obProp
 
-// for games.
-function createCard(game) {
-  const title = record.title || record.name || "Untitled";
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const details = Object.entries(record)
-    .filter(([key]) => !["title", "name"].includes(key))
-    .map(
-      ([key, value]) =>
-        `<p><strong>${escapeHTML(formatLabel(key))}:</strong> ${escapeHTML(
-          Array.isArray(value) ? value.join(", ") : value,
-        )}</p>`,
-    )
-    .join("");
-
-  card.innerHTML = `<h3>${escapeHTML(title)}</h3>${details}`;
-  return card;
-}
-
-//for dev companies
+// for games:
 function createCard(record) {
   const title = record.title || record.name || "Untitled";
   const card = document.createElement("div");
@@ -99,16 +187,25 @@ async function fetchJSON(url) {
 
 async function loadCatalogue() {
   try {
-    [movies, producers] = await Promise.all([
-      fetchJSON("/api/movies"),
-      fetchJSON("/api/producers"),
-    ]);
+    [game, developer, console, subseries, character, species] =
+      await Promise.all([
+        fetchJSON("/api/game"),
+        fetchJSON("/api/developer"),
+        fetchJSON("/api/console"),
+        fetchJSON("/api/subseries"),
+        fetchJSON("/api/character"),
+        fetchJSON("/api/species"),
+      ]);
 
-    renderList("movie-list", movies, "No movies found.");
-    renderList("producer-list", producers, "No producers found.");
+    renderList("game-list", game, "No movies found.");
+    renderList("developer-list", developer, "No developers found.");
+    renderList("console-list", console, "No consoles found.");
+    renderList("subseries-list", subseries, "No subseries found.");
+    renderList("character-list", character, "No characters found.");
+    renderList("species-list", species, "No species found.");
   } catch (error) {
     console.error(error);
-    getContainer("movie-list").innerHTML =
+    getContainer("game-list").innerHTML =
       "<p>Could not load the catalogue. Is the server running?</p>";
   }
 }
@@ -122,15 +219,27 @@ function setupSearch() {
   input.addEventListener("input", () => {
     const query = input.value.trim().toLowerCase();
 
-    const filteredMovies = movies.filter((movie) =>
-      JSON.stringify(movie).toLowerCase().includes(query),
+    const filteredGame = game.filter((game) =>
+      JSON.stringify(game).toLowerCase().includes(query),
     );
-    const filteredProducers = producers.filter((producer) =>
-      JSON.stringify(producer).toLowerCase().includes(query),
+    const filteredDeveloper = developer.filter((developer) =>
+      JSON.stringify(developer).toLowerCase().includes(query),
+    );
+    const filteredConsole = console.filter((console) =>
+      JSON.stringify(console).toLowerCase().includes(query),
+    );
+    const filteredSubseries = subseries.filter((subseries) =>
+      JSON.stringify(subseries).toLowerCase().includes(query),
+    );
+    const filteredCharacter = character.filter((character) =>
+      JSON.stringify(character).toLowerCase().includes(query),
+    );
+    const filteredSpecies = species.filter((species) =>
+      JSON.stringify(species).toLowerCase().includes(query),
     );
 
-    renderList("movie-list", filteredMovies, "No matching movies.");
-    renderList("producer-list", filteredProducers, "No matching producers.");
+    renderList("game-list", filteredGame, "No matching games.");
+    renderList("developer-list", filteredDevelopers, "No matching developers.");
   });
 }
 
