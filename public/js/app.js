@@ -128,21 +128,7 @@ function getContainer(id) {
   return el;
 }
 
-// Escape text so it is safe to put into innerHTML
-function escapeHTML(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-// function createCard(record) {
-// Builds records. Represents each table.
-// Just have to object.obProp
-
-// for games:
+// Build a card for any record (movie or producer) without assuming exact field names
 function createCard(record) {
   const title = record.title || record.name || "Untitled";
   const card = document.createElement("div");
