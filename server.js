@@ -20,6 +20,7 @@ const database = JSON.parse(fs.readFileSync(jsonFile, "utf8"));
 app.use("/public", express.static(path.join(__dirname, "public")));
 app.use("/public/css", express.static(path.join(__dirname, "css")));
 app.use("/public/baselogo.png", express.static(path.join(__dirname, "public")));
+app.use("/js", express.static(path.join(__dirname, "js")));
 
 // Display homepage
 app.get("/", (req, res) => {
@@ -59,6 +60,11 @@ app.get("/api/species", (req, res) => {
 // all
 app.get("/api/catalogue", (req, res) => {
   res.json(database);
+});
+
+// bind all
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "js", "index.html"));
 });
 
 // Start server

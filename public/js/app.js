@@ -225,7 +225,11 @@ function setupSearch() {
     );
 
     renderList("game-list", filteredGame, "No matching games.");
-    renderList("developer-list", filteredDevelopers, "No matching developers.");
+    renderList("developer-list", filteredDeveloper, "No matching developers.");
+    renderList("console-list", filteredConsole, "No matching consoles.");
+    renderList("subseries-list", filteredSubseries, "No matching subseries.");
+    renderList("character-list", filteredCharacter, "No matching characters.");
+    renderList("species-list", filteredSpecies, "No matching species.");
   });
 }
 
