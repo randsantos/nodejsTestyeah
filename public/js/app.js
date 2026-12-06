@@ -250,3 +250,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSearch();
   registerServiceWorker();
 });
+
+// rwgeregwe4
+document.addEventListener("searchBtn", () => {
+  loadCatalogue();
+  setupSearch();
+  registerServiceWorker();
+});

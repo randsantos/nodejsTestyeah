@@ -2,7 +2,6 @@
   font-family: "Rodin";
   src: url(rodin.ttf);
 }
-
 @font-face {
   font-family: "Pop Happiness";
   src: url(pophappiness.ttf);
@@ -94,9 +93,12 @@ body {
   object-fit: fill;
 }
 .filters {
+  width: 100%;
+  height: 100%vh;
   align-items: center;
   font-family: "Rodin";
   background-image: url(softrectangleBorder.png);
+  background-size: cover;
 }
 
 h1 {
@@ -106,4 +108,5 @@ h1 {
 
 p {
   font-family: "Rodin";
+  color: #ffffff;
 }
