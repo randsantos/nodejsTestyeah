@@ -11,7 +11,7 @@ const path = require("path");
 const app = express();
 const PORT = 3000;
 
-// dabaabsbee
+// Database
 const jsonFile = path.join(__dirname, "games.json");
 
 const database = JSON.parse(fs.readFileSync(jsonFile, "utf8"));
@@ -66,6 +66,17 @@ app.get("/api/catalogue", (req, res) => {
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "js", "index.html"));
 });
+
+// Test file relationship
+const fs = require("fs");
+
+try {
+  const rawData = fs.readFileSync("./data.json", "utf8");
+  const jsonData = JSON.parse(rawdata);
+  console.log("Success! Data read:", jsonData);
+} catch (err) {
+  console.error("Failed to read json. Error message:", err.message);
+}
 
 // Start server
 app.listen(PORT, () => {

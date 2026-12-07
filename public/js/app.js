@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
   registerServiceWorker();
 });
 
-// rwgeregwe4
+// import button
 document.addEventListener("searchBtn", () => {
   loadCatalogue();
   setupSearch();
