@@ -13,16 +13,23 @@
 //  },
 //]
 
+let game = [];
+let developer = [];
+let console = [];
+let subseries = [];
+let character = [];
+let species = [];
+
 const TABLES = [
   {
-    key: "games",
-    endpoint: "/api/games",
+    key: "game",
+    endpoint: "/api/game",
     containerId: "game-list",
     heading: "Games",
     empty: "No games found.",
     fields: [
       { column: "gameId", label: "Game ID" },
-      { column: "gameName", label: "Game Name" },
+      { column: "name", label: "Game Name" },
       { column: "gameRelease", label: "Release Year" },
       { column: "gameDev", label: "Developer" },
       { column: "gameConsole", label: "Console" },
@@ -183,7 +190,7 @@ async function loadCatalogue() {
         fetchJSON("/api/species"),
       ]);
 
-    renderList("game-list", game, "No movies found.");
+    renderList("game-list", game, "No games found.");
     renderList("developer-list", developer, "No developers found.");
     renderList("console-list", console, "No consoles found.");
     renderList("subseries-list", subseries, "No subseries found.");
@@ -199,7 +206,7 @@ async function loadCatalogue() {
 // ---------- Search ----------
 
 function setupSearch() {
-  const input = document.getElementById("search");
+  const input = document.getElementById("gameName");
   if (!input) return;
 
   input.addEventListener("input", () => {
@@ -245,11 +252,34 @@ function registerServiceWorker() {
 
 // ---------- Start ----------
 
+// search solution
 document.addEventListener("DOMContentLoaded", () => {
   loadCatalogue();
   setupSearch();
   registerServiceWorker();
 });
+
+const gameName = document.getElementById("gameName");
+gameName.addEventListener("input", setupSearch);
+
+// const gameName = document.getElementById("gameName");
+// const resultsDiv = document.getElementById("results");
+// gameName.addEventListener("input", setupSearch);
+
+// async function searchGames() {
+
+//   const query = gameName.value.trim();
+
+//   if (query === "") {
+//     resultsDiv.replaceChildren();
+//     return;
+//   }
+//   try (query == "") {
+//     const response = await fetch(
+//       `/search?q=${encodeURIComponent(query)}`
+//     );
+//   }
+// }
 
 // import button
 document.addEventListener("searchBtn", () => {

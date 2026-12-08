@@ -16,7 +16,7 @@ const jsonFile = path.join(__dirname, "games.json");
 
 const database = JSON.parse(fs.readFileSync(jsonFile, "utf8"));
 
-// Serve static files
+// Build paths to assets
 app.use("/public", express.static(path.join(__dirname, "public")));
 app.use("/public/css", express.static(path.join(__dirname, "css")));
 app.use("/public/baselogo.png", express.static(path.join(__dirname, "public")));
@@ -68,16 +68,18 @@ app.get("/", (req, res) => {
 });
 
 // Test file relationship
-const fs = require("fs");
+//const fs = require("fs");
 
-try {
-  const rawData = fs.readFileSync("./data.json", "utf8");
-  const jsonData = JSON.parse(rawdata);
-  console.log("Success! Data read:", jsonData);
-} catch (err) {
-  console.error("Failed to read json. Error message:", err.message);
-}
+//try {
+//  const rawData = fs.readFileSync("./data.json", "utf8");
+//  const jsonData = JSON.parse(rawdata);
+//  console.log("Success! Data read:", jsonData);
+//} catch (err) {
+//  console.error("Failed to read json. Error message:", err.message);
+//}
 
+// js;
+// app.get("public/static/service-worker.js", (req, res) =>; {res.sendFile(path.join(__dirname, "public", "static", "service-worker.js"));});
 // Start server
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
