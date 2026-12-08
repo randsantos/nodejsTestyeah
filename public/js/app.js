@@ -29,7 +29,7 @@ const TABLES = [
     empty: "No games found.",
     fields: [
       { column: "gameId", label: "Game ID" },
-      { column: "name", label: "Game Name" },
+      { column: "gameName", label: "Game Name" },
       { column: "gameRelease", label: "Release Year" },
       { column: "gameDev", label: "Developer" },
       { column: "gameConsole", label: "Console" },
