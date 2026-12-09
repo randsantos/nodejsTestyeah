@@ -35,10 +35,9 @@ body {
   padding-right: 64px;
   margin: -8px;
   width: 100%;
-  background-image: url(retrobg.png);
-  background-size: fill;
+  background-image: url(retroanim.gif);
+  background-size: cover;
   background-repeat: repeat-x;
-  animation: slide 60s linear infinite;
 }
 
 .intro img {
