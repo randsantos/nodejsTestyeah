@@ -2,7 +2,7 @@
   "game": [
     {
       "gameId": 1,
-      "gameName": "Donkey Kong",
+      "name": "Donkey Kong",
       "gameRelease": "1980",
       "gameDev": "1",
       "gameConsole": "2",
@@ -14,7 +14,7 @@
     },
     {
       "gameId": 2,
-      "gameName": "Crazy Kong",
+      "name": "Crazy Kong",
       "gameRelease": "1980",
       "gameDev": "2",
       "gameConsole": "2",
@@ -26,7 +26,7 @@
     },
     {
       "gameId": 3,
-      "gameName": "Crazy Kong Part II",
+      "name": "Crazy Kong Part II",
       "gameRelease": "1981",
       "gameDev": "2",
       "gameConsole": null,
@@ -38,7 +38,7 @@
     },
     {
       "gameId": 4,
-      "gameName": "Donkey Kong",
+      "name": "Donkey Kong",
       "gameRelease": "1982",
       "gameDev": "1",
       "gameConsole": "3",
@@ -50,7 +50,7 @@
     },
     {
       "gameId": 5,
-      "gameName": "Donkey Kong Jr.",
+      "name": "Donkey Kong Jr.",
       "gameRelease": "1982",
       "gameDev": "1",
       "gameConsole": "2",
@@ -62,7 +62,7 @@
     },
     {
       "gameId": 6,
-      "gameName": "Donkey Kong Jr.",
+      "name": "Donkey Kong Jr.",
       "gameRelease": "1982",
       "gameDev": "1",
       "gameConsole": "3",
@@ -74,7 +74,7 @@
     },
     {
       "gameId": 7,
-      "gameName": "Green House",
+      "name": "Green House",
       "gameRelease": "1982",
       "gameDev": "1",
       "gameConsole": "4",
@@ -86,7 +86,7 @@
     },
     {
       "gameId": 8,
-      "gameName": "Donkey Kong II",
+      "name": "Donkey Kong II",
       "gameRelease": "1983",
       "gameDev": null,
       "gameConsole": null,
@@ -98,7 +98,7 @@
     },
     {
       "gameId": 9,
-      "gameName": "Mario Bros.",
+      "name": "Mario Bros.",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "3",
@@ -110,7 +110,7 @@
     },
     {
       "gameId": 10,
-      "gameName": "Donkey Kong Jr. ",
+      "name": "Donkey Kong Jr. ",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "3",
@@ -122,7 +122,7 @@
     },
     {
       "gameId": 11,
-      "gameName": "Mario's Cement Factory",
+      "name": "Mario's Cement Factory",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "3",
@@ -134,7 +134,7 @@
     },
     {
       "gameId": 12,
-      "gameName": "Mario Bros.",
+      "name": "Mario Bros.",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "2",
@@ -146,7 +146,7 @@
     },
     {
       "gameId": 13,
-      "gameName": "1 ドンキーコングJR. 2 JR.算数レッスン",
+      "name": "1 ドンキーコングJR. 2 JR.算数レッスン",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "5",
@@ -158,7 +158,7 @@
     },
     {
       "gameId": 14,
-      "gameName": "Donkey Kong 3",
+      "name": "Donkey Kong 3",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "2",
@@ -170,7 +170,7 @@
     },
     {
       "gameId": 15,
-      "gameName": "Mario's Bombs Away",
+      "name": "Mario's Bombs Away",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "3",
@@ -182,7 +182,7 @@
     },
     {
       "gameId": 16,
-      "gameName": "Donkey Kong Jr. Math",
+      "name": "Donkey Kong Jr. Math",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "5",
@@ -194,7 +194,7 @@
     },
     {
       "gameId": 17,
-      "gameName": "Pinball",
+      "name": "Pinball",
       "gameRelease": "1984",
       "gameDev": "1",
       "gameConsole": "5",
@@ -206,7 +206,7 @@
     },
     {
       "gameId": 18,
-      "gameName": "Golf",
+      "name": "Golf",
       "gameRelease": "1984",
       "gameDev": "1",
       "gameConsole": "5",
@@ -218,7 +218,7 @@
     },
     {
       "gameId": 19,
-      "gameName": "Mario Bros. Special",
+      "name": "Mario Bros. Special",
       "gameRelease": "1984",
       "gameDev": "3",
       "gameConsole": "4",
@@ -230,7 +230,7 @@
     },
     {
       "gameId": 20,
-      "gameName": "Vs. Wrecking Crew",
+      "name": "Vs. Wrecking Crew",
       "gameRelease": "1983",
       "gameDev": "1",
       "gameConsole": "2",
@@ -242,7 +242,7 @@
     },
     {
       "gameId": 21,
-      "gameName": "Donkey Kong 3",
+      "name": "Donkey Kong 3",
       "gameRelease": "1984",
       "gameDev": "1",
       "gameConsole": "3",
@@ -254,7 +254,7 @@
     },
     {
       "gameId": 22,
-      "gameName": "ドンキーコング3 大逆襲",
+      "name": "ドンキーコング3 大逆襲",
       "gameRelease": "1984",
       "gameDev": "3",
       "gameConsole": "4",
@@ -266,7 +266,7 @@
     },
     {
       "gameId": 23,
-      "gameName": "Donkey Kong Circus",
+      "name": "Donkey Kong Circus",
       "gameRelease": "1984",
       "gameDev": "1",
       "gameConsole": "3",
@@ -278,7 +278,7 @@
     },
     {
       "gameId": 24,
-      "gameName": "Punch Ball Mario Bros.",
+      "name": "Punch Ball Mario Bros.",
       "gameRelease": "1984",
       "gameDev": "3",
       "gameConsole": "4",
@@ -290,7 +290,7 @@
     },
     {
       "gameId": 25,
-      "gameName": "Donkey Kong Hockey",
+      "name": "Donkey Kong Hockey",
       "gameRelease": "1984",
       "gameDev": "1",
       "gameConsole": "3",
@@ -302,7 +302,7 @@
     },
     {
       "gameId": 26,
-      "gameName": "Family Basic",
+      "name": "Family Basic",
       "gameRelease": "1985",
       "gameDev": "1",
       "gameConsole": "5",
@@ -314,7 +314,7 @@
     },
     {
       "gameId": 27,
-      "gameName": "Super Mario Bros.",
+      "name": "Super Mario Bros.",
       "gameRelease": "1985",
       "gameDev": "1",
       "gameConsole": "5",
@@ -326,7 +326,7 @@
     },
     {
       "gameId": 28,
-      "gameName": "Vs. Super Mario Bros.",
+      "name": "Vs. Super Mario Bros.",
       "gameRelease": "1986",
       "gameDev": "1",
       "gameConsole": "2",

@@ -32,12 +32,18 @@
     <h1 style="text-align: center; color: #ffffff">Release Search</h1>
 
     <div class="filters" style="text-align: center">
-      <input id="gameName" placeholder="Title" />
+      <input
+        id="search"
+        type="search"
+        placeholder="Search by title, year, developer or series..."
+      />
       <input id="gameRelease" placeholder="Release Year" />
-      <select id="sort">
+      <select id="searchby">
+        <option value="all">Unsorted</option>
         <option value="gameName">Sort by title</option>
         <option value="gameRelease">Sort by year</option>
         <option value="gameDev">Sort by developer</option>
+        <option value="Subseries">Sort by series</option>
       </select>
       <button id="searchBtn">Search</button>
     </div>

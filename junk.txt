@@ -1,0 +1,40 @@
+// ---------- Search ----------
+
+function setupSearch() {
+  const input = document.getElementById("name");
+  if (!input) return;
+
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLowerCase();
+
+    const filteredGame = game.filter((game) =>
+      JSON.stringify(game).toLowerCase().includes(query),
+    );
+    const filteredDeveloper = developer.filter((developer) =>
+      JSON.stringify(developer).toLowerCase().includes(query),
+    );
+    const filteredConsole = console.filter((console) =>
+      JSON.stringify(console).toLowerCase().includes(query),
+    );
+    const filteredSubseries = subseries.filter((subseries) =>
+      JSON.stringify(subseries).toLowerCase().includes(query),
+    );
+    const filteredCharacter = character.filter((character) =>
+      JSON.stringify(character).toLowerCase().includes(query),
+    );
+    const filteredSpecies = species.filter((species) =>
+      JSON.stringify(species).toLowerCase().includes(query),
+    );
+
+    renderList("game-list", filteredGame, "No matching games.");
+    renderList("developer-list", filteredDeveloper, "No matching developers.");
+    renderList("console-list", filteredConsole, "No matching consoles.");
+    renderList("subseries-list", filteredSubseries, "No matching subseries.");
+    renderList("character-list", filteredCharacter, "No matching characters.");
+    renderList("species-list", filteredSpecies, "No matching species.");
+  });
+}
+
+const filteredProducers = producers.filter((p) =>
+  matchesField(p, field, query),
+);

@@ -29,7 +29,7 @@ const TABLES = [
     empty: "No games found.",
     fields: [
       { column: "gameId", label: "Game ID" },
-      { column: "gameName", label: "Game Name" },
+      { column: "name", label: "Game Name" },
       { column: "gameRelease", label: "Release Year" },
       { column: "gameDev", label: "Developer" },
       { column: "gameConsole", label: "Console" },
@@ -205,30 +205,48 @@ async function loadCatalogue() {
 
 // ---------- Search ----------
 
+js;
+function matchesField(record, field, query) {
+  if (field === "all") {
+    return JSON.stringify(record).toLowerCase().includes(query);
+  }
+  return Object.entries(record).some(
+    ([key, value]) =>
+      key.toLowerCase().includes(field) &&
+      String(Array.isArray(value) ? value.join(" ") : value)
+        .toLowerCase()
+        .includes(query),
+  );
+}
+// That's what's missing! matchesField!
 function setupSearch() {
-  const input = document.getElementById("gameName");
+  const input = document.getElementById("search");
+  const searchBy = document.getElementById("searchby");
+  // search is just in the box, searchby refers to the values.
+  const searchBtn = document.getElementById("searchBtn");
   if (!input) return;
 
-  input.addEventListener("input", () => {
+  function runSearch() {
     const query = input.value.trim().toLowerCase();
+    const field = searchBy ? searchBy.value : "all";
 
     const filteredGame = game.filter((game) =>
-      JSON.stringify(game).toLowerCase().includes(query),
+      matchesField(game, field, query),
     );
     const filteredDeveloper = developer.filter((developer) =>
-      JSON.stringify(developer).toLowerCase().includes(query),
+      matchesField(developer, field, query),
     );
     const filteredConsole = console.filter((console) =>
-      JSON.stringify(console).toLowerCase().includes(query),
+      matchesField(console, field, query),
     );
     const filteredSubseries = subseries.filter((subseries) =>
-      JSON.stringify(subseries).toLowerCase().includes(query),
+      matchesField(subseries, field, query),
     );
     const filteredCharacter = character.filter((character) =>
-      JSON.stringify(character).toLowerCase().includes(query),
+      matchesField(character, field, query),
     );
     const filteredSpecies = species.filter((species) =>
-      JSON.stringify(species).toLowerCase().includes(query),
+      matchesField(species, field, query),
     );
 
     renderList("game-list", filteredGame, "No matching games.");
@@ -237,9 +255,18 @@ function setupSearch() {
     renderList("subseries-list", filteredSubseries, "No matching subseries.");
     renderList("character-list", filteredCharacter, "No matching characters.");
     renderList("species-list", filteredSpecies, "No matching species.");
-  });
-}
+  }
 
+  // Click the button, or press Enter in the box
+  if (searchBtn) searchBtn.addEventListener("click", runSearch);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") runSearch();
+  });
+
+  // Optional: also filter live while typing / changing the dropdown
+  input.addEventListener("input", runSearch);
+  if (searchBy) searchBy.addEventListener("change", runSearch);
+}
 // ---------- PWA: service worker ----------
 // Only registers if you have created static/service-worker.js
 function registerServiceWorker() {
@@ -259,16 +286,16 @@ document.addEventListener("DOMContentLoaded", () => {
   registerServiceWorker();
 });
 
-const gameName = document.getElementById("gameName");
-gameName.addEventListener("input", setupSearch);
+const name = document.getElementById("name");
+name.addEventListener("input", setupSearch);
 
-// const gameName = document.getElementById("gameName");
+// const name = document.getElementById("name");
 // const resultsDiv = document.getElementById("results");
-// gameName.addEventListener("input", setupSearch);
+// name.addEventListener("input", setupSearch);
 
 // async function searchGames() {
 
-//   const query = gameName.value.trim();
+//   const query = name.value.trim();
 
 //   if (query === "") {
 //     resultsDiv.replaceChildren();
