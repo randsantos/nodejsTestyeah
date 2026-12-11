@@ -230,23 +230,21 @@ function setupSearch() {
     const query = input.value.trim().toLowerCase();
     const field = searchBy ? searchBy.value : "all";
 
-    const filteredGame = game.filter((game) =>
-      matchesField(game, field, query),
+    const filteredGame = game.filter((g) => matchesField(g, field, query));
+    const filteredDeveloper = developer.filter((d) =>
+      matchesField(d, field, query),
     );
-    const filteredDeveloper = developer.filter((developer) =>
-      matchesField(developer, field, query),
+    const filteredConsole = console.filter((cn) =>
+      matchesField(cn, field, query),
     );
-    const filteredConsole = console.filter((console) =>
-      matchesField(console, field, query),
-    );
-    const filteredSubseries = subseries.filter((subseries) =>
+    const filteredSubseries = subseries.filter((sb) =>
       matchesField(subseries, field, query),
     );
-    const filteredCharacter = character.filter((character) =>
+    const filteredCharacter = character.filter((ch) =>
       matchesField(character, field, query),
     );
-    const filteredSpecies = species.filter((species) =>
-      matchesField(species, field, query),
+    const filteredSpecies = species.filter((sp) =>
+      matchesField(sp, field, query),
     );
 
     renderList("game-list", filteredGame, "No matching games.");
@@ -286,31 +284,12 @@ document.addEventListener("DOMContentLoaded", () => {
   registerServiceWorker();
 });
 
-const name = document.getElementById("name");
-name.addEventListener("input", setupSearch);
-
 // const name = document.getElementById("name");
-// const resultsDiv = document.getElementById("results");
 // name.addEventListener("input", setupSearch);
 
-// async function searchGames() {
-
-//   const query = name.value.trim();
-
-//   if (query === "") {
-//     resultsDiv.replaceChildren();
-//     return;
-//   }
-//   try (query == "") {
-//     const response = await fetch(
-//       `/search?q=${encodeURIComponent(query)}`
-//     );
-//   }
-// }
-
-// import button
-document.addEventListener("searchBtn", () => {
-  loadCatalogue();
-  setupSearch();
-  registerServiceWorker();
-});
+// // import button
+// document.addEventListener("searchBtn", () => {
+//   loadCatalogue();
+//   setupSearch();
+//   registerServiceWorker();
+// });

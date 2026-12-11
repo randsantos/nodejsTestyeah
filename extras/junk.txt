@@ -48,3 +48,39 @@ const filteredProducers = producers.filter((p) =>
       <p>
         please help oh no im sliding away click the link before it goes aaaaaaa
       </p>
+
+function createCard(record) {
+  const title =
+    record.name ||
+    record.devName ||
+    record.conName ||
+    record.subName ||
+    record.charName ||
+    record.speName ||
+    "Untitled";
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const details = Object.entries(record)
+    .filter(
+      ([key]) =>
+        ![
+          "name",
+          "devName",
+          "conName",
+          "subName",
+          "charName",
+          "speName",
+        ].includes(key),
+    )
+    .map(
+      ([key, value]) =>
+        `<p><strong>${escapeHTML(formatLabel(key))}:</strong> ${escapeHTML(
+          Array.isArray(value) ? value.join(", ") : value,
+        )}</p>`,
+    )
+    .join("");
+
+  card.innerHTML = `<h3>${escapeHTML(title)}</h3>${details}`;
+  return card;
+}
