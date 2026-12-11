@@ -135,6 +135,15 @@ function getContainer(id) {
   return el;
 }
 
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 // Build a card for any record (movie or producer) without assuming exact field names
 function createCard(record) {
   const title = record.title || record.name || "Untitled";
@@ -165,7 +174,12 @@ function renderList(containerId, records, emptyMessage) {
     return;
   }
 
-  records.forEach((record) => container.appendChild(createCard(record)));
+  //records.forEach((record) => container.appendChild(createCard(record)));
+  records.forEach((record) => {
+    const card = createCard(record);
+    console.log("Card created:", card);
+    container.appendChild(card);
+  });
 }
 
 // ---------- Data loading ----------
@@ -205,7 +219,7 @@ async function loadCatalogue() {
 
 // ---------- Search ----------
 
-js;
+//js;
 function matchesField(record, field, query) {
   if (field === "all") {
     return JSON.stringify(record).toLowerCase().includes(query);
@@ -267,11 +281,21 @@ function setupSearch() {
 }
 // ---------- PWA: service worker ----------
 // Only registers if you have created static/service-worker.js
+
 function registerServiceWorker() {
   if ("serviceWorker" in navigator) {
+    // navigator.serviceWorker
+    //   .register("/static/service-worker.js", { scope: "/static/" })
+    //   .catch((err) => console.warn("Service worker not registered:", err));
+
     navigator.serviceWorker
-      .register("/static/service-worker.js", { scope: "/static/" })
-      .catch((err) => console.warn("Service worker not registered:", err));
+      .register("/static/service-worker.js")
+      .then((registration) => {
+        console.log("Service worker registered:", registration);
+      })
+      .catch((err) => {
+        console.warn("Service worker is not registered", err);
+      });
   }
 }
 
