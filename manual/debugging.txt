@@ -1,0 +1,4 @@
+First, run the server.
+From ports, open the site in browser.
+Inspect the site.
+In the 'Sources' tab, find the file you wish to debug.

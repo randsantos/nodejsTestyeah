@@ -135,6 +135,7 @@ function getContainer(id) {
   return el;
 }
 
+// Escape text so it is safe to put into innerHTML
 function escapeHTML(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -142,6 +143,12 @@ function escapeHTML(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+// Turn "release_year" into "Release year"
+function formatLabel(key) {
+  const text = key.replace(/_/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 // Build a card for any record (movie or producer) without assuming exact field names
@@ -177,7 +184,7 @@ function renderList(containerId, records, emptyMessage) {
   //records.forEach((record) => container.appendChild(createCard(record)));
   records.forEach((record) => {
     const card = createCard(record);
-    console.log("Card created:", card);
+    //console.log("Card created:", card);
     container.appendChild(card);
   });
 }
@@ -286,7 +293,9 @@ function registerServiceWorker() {
   if ("serviceWorker" in navigator) {
     // navigator.serviceWorker
     //   .register("/static/service-worker.js", { scope: "/static/" })
-    //   .catch((err) => console.warn("Service worker not registered:", err));
+    //   .catch((err) => {
+    //     console.warn("Service worker not registered:", err);
+    //   });
 
     navigator.serviceWorker
       .register("/static/service-worker.js")
@@ -307,13 +316,3 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSearch();
   registerServiceWorker();
 });
-
-// const name = document.getElementById("name");
-// name.addEventListener("input", setupSearch);
-
-// // import button
-// document.addEventListener("searchBtn", () => {
-//   loadCatalogue();
-//   setupSearch();
-//   registerServiceWorker();
-// });
