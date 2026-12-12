@@ -292,7 +292,7 @@ function setupSearch() {
 function registerServiceWorker() {
   if ("serviceWorker" in navigator) {
     // navigator.serviceWorker
-    //   .register("/static/service-worker.js", { scope: "/static/" })
+    //   .register("/service-worker.js", { scope: "/static/" })
     //   .catch((err) => {
     //     console.warn("Service worker not registered:", err);
     //   });
